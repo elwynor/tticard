@@ -4,8 +4,9 @@
  / __/ _ `/ __/ _  / (_-</ _ \/ _ `/ __/  '_/(_-<
  \__/\_,_/_/  \_,_/ /___/_//_/\_,_/_/ /_/\_\/___/
                                         
-                  version 1.1
-   Copyright (c) 2005-2024 Elwynor Technologies
+                  version 1.2
+        By: Tessier Technologies (TTI)
+   Copyright (c) 2005-2026 Elwynor Technologies
 </pre>
 
 ## WHAT IS CARD SHARKS?
@@ -43,6 +44,7 @@
  P  ...............  Play Card Sharks
  T  ...............  Shows the Top Ten list
  X  ...............  Exits Card Sharks
+ R  ...............  Resets the Top Ten list (Sysop only)
 </pre> 
  
 ## INSTALLATION AND CONFIGURATION
@@ -65,10 +67,12 @@
  Major BBS 6/Worldgroup 1/Worldgroup 2 DOS in 2004. It was converted to 
  Worldgroup 3.2 in 2006, and Major BBS V10 in 2024. 
  
+ Version 1.2 (November 2026) saves all ten Top Ten entries, fixes a memory
+ error when a player takes first place, and adds the Sysop reset.
+ 
 ## LICENSE
 
- This project is licensed under the AGPL v3. Additional terms apply to 
- contributions and derivative projects. Please see the LICENSE file for 
+ This project is licensed under the AGPL v3. Please see the LICENSE file for 
  more details.
 
 ## CONTRIBUTING
@@ -76,20 +80,12 @@
  We welcome contributions from the community. By contributing, you agree to the
  terms outlined in the CONTRIBUTING file.
 
-## CREATING A FORK
-
- If you create an entirely new project based on this work, it must be licensed 
- under the AGPL v3, assign all right, title, and interest, including all 
- copyrights, in and to your fork to Rick Hadsall and Elwynor Technologies, and 
- you must include the additional terms from the LICENSE file in your project's 
- LICENSE file.
-
 ## COMPILATION
 
  This is a Worldgroup 3.2 / Major BBS v10 module. It's compiled using Borland
  C/C++ 5.0 for Worldgroup 3.2. If you have a working Worldgroup 3.2 development
- kit, a simple "make -f ELWCARDS" should do it! For Major BBS v10, import this
- project folder in the isv/ subtree of Visual Studio 2022, right click the
+ kit, a simple "make -f TTICARD" should do it! For Major BBS v10, import this
+ project folder in the isv/ subtree of Visual Studio 2026, right click the
  project name and choose build! When ready to build for "release", ensure you
  are building for release.
  
@@ -99,12 +95,12 @@
  in WG2. In this case, during the WG3 transition, Galacticomm made a way for
  ISVs to cross-compile software to still support WG2 for DOS. The Makefile
  included here will compile under Borland C/C++ 4.52 for DOS. Use the mkv2p.bat
- file in the dev kit to do this: mkv2p ELWCARDS.
+ file in the dev kit to do this: mkv2p TTICARD.
 
 ## PACKING UP
 
  The DIST folder includes all of the items that should be packaged up in a 
- ELWCARDS.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
+ TTICARD.ZIP. When unzipped in a Worldgroup 3.2 or Major BBS V10 installation 
  folder, it "installs" the module.
 
  The GALV3.DLL should not be included unless you're packaging for WG2 DOS.

@@ -1,4 +1,4 @@
-LEVEL3 {Elwynor Technologies: Card Sharks}
+LEVEL3 {Tessier Technologies: Card Sharks}
 
  If you want to limit access to Card Sharks, fill
  this option in with the name of a key.  Only users
@@ -8,7 +8,7 @@ LEVEL3 {Elwynor Technologies: Card Sharks}
 
 CARDSKEY {DEMO} S 15 Key required to play Card Sharks
 
-LEVEL4 {Elwynor Technologies: Card Sharks}
+LEVEL4 {Tessier Technologies: Card Sharks}
 
   If you want to display a message at user logon
   pertaining to Card Sharks, set this option to YES.
@@ -16,7 +16,7 @@ LEVEL4 {Elwynor Technologies: Card Sharks}
 
 CARDSMSV {Display Card Sharks messages at logon? YES} B
 
-LEVEL6 {Elwynor Technologies: Card Sharks}
+LEVEL6 {Tessier Technologies: Card Sharks}
 
 CSLOGIN {
 Higher or Lower?  Come play Card Sharks and find out!

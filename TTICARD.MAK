@@ -1,5 +1,5 @@
 ###############################################################################
-#####               This makefile generates ELWCARDS.DLL                  #####
+#####               This makefile generates TTICARD.DLL                   #####
 ###############################################################################
 !include $(WGDEV)\src\gcrules.mak
 
@@ -22,13 +22,13 @@ PARSEOPTS = $(PARSEOPTS) -I.
 VIRVILES =          
 
 OBJFILES =          \
-     ${TEMPDIR}\elwcards.obj   
+     ${TEMPDIR}\tticard.obj   
 
 start:              \
      $(GCBUILD)     \
-     elwcards.dll
+     tticard.dll
 
-elwcards.dll:       \
+tticard.dll:       \
      $(OBJFILES)    \
      $(DLLLIB)      \
      $(DEFILE)      \

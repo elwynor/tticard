@@ -1,6 +1,6 @@
-; Filename: ELWCARDS_LIB.DEF
-LIBRARY ELWCARDS.DLL
+; Filename: TTICARD_LIB.DEF
+LIBRARY TTICARD.DLL
 ; *** Visual Studio 2022 EXPORT ALIASES ONLY ***
-; Card Sharks - Copyright (c) 2024 Elwynor Technologies
+; Card Sharks by Tessier Technologies - Copyright (c) 2026 Elwynor Technologies
 EXPORTS
-    init__elwcards=_init__elwcards	@1
+    init__tticard=_init__tticard	@1

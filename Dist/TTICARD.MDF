@@ -1,18 +1,20 @@
-; ELWCARDS.MDF
+; TTICARD.MDF
 
 Module Name: Card Sharks
 
 Developer: Elwynor Technologies
+
+Original Developer: Tessier Technologies
 
 Requires:
 Replaces:
 
 Install:
 
-Online user manual: ELWCARDS.DOC
+Online user manual: TTICARD.DOC
 
-DLLs: ELWCARDS
-MSGs: ELWCARDS
+DLLs: TTICARD
+MSGs: TTICARD
 
 Btrieve page size: 512
 Btrieve files:     0

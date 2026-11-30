@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWCARDS.MSG"  */
+/*  Message-number definitions derived from "TTICARD.MSG"  */
 
 #define CARDSKEY    1
 #define CARDSMSV    3

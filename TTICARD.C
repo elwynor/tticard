@@ -1,6 +1,6 @@
 /*****************************************************************************
  *                                                                           *
- *    Card Sharks                                                      v1.1  *
+ *    Card Sharks                                                      v1.2  *
  *        by                                                                 *
  *    Yannick Tessier                                                        *
  *                                                                           *
@@ -8,8 +8,10 @@
  *    MBBS6/WG1/WG2 Port: Rick Hadsall June 28, 2004                         *
  *    WG3.2 port: Rick Hadsall February 2, 2006                              *
  *    V10/WG32 single kit: Rick Hadsall August 16, 2024                      *
+ *    Rename back to "TTI" ISV tag: Rick Hadsall November 29, 2026           *
+ *    v1.2 Top Ten fixes and Sysop reset: Rick Hadsall November 29, 2026     *
  *                                                                           *
- * Copyright (C) 2024 Rick Hadsall.  All Rights Reserved.                    *
+ * Copyright (C) 2026 Rick Hadsall.  All Rights Reserved.                    *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      *
  * it under the terms of the GNU Affero General Public License as published  *
@@ -24,33 +26,11 @@
  * You should have received a copy of the GNU Affero General Public License  *
  * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
  *                                                                           *
- * Additional Terms for Contributors:                                        *
- * 1. By contributing to this project, you agree to assign all right, title, *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies.                              *
- * 2. You grant Rick Hadsall and Elwynor Technologies a non-exclusive,       *
- *    royalty-free, worldwide license to use, reproduce, prepare derivative  *
- *    works of, publicly display, publicly perform, sublicense, and          *
- *    distribute your contributions                                          *
- * 3. You represent that you have the legal right to make your contributions *
- *    and that the contributions do not infringe any third-party rights.     *
- * 4. Rick Hadsall and Elwynor Technologies are not obligated to incorporate *
- *    any contributions into the project.                                    *
- * 5. This project is licensed under the AGPL v3, and any derivative works   *
- *    must also be licensed under the AGPL v3.                               *
- * 6. If you create an entirely new project (a fork) based on this work, it  *
- *    must also be licensed under the AGPL v3, you assign all right, title,  *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies, and you must include these   *
- *    additional terms in your project's LICENSE file(s).                    *
- *                                                                           *
- * By contributing to this project, you agree to these terms.                *
- *                                                                           *
  *****************************************************************************/
  
 #include "gcomm.h"
 #include "majorbbs.h"
-#include "elwcards.h"
+#include "tticard.h"
 
 /* function declarations */
 GBOOL cardsinp(VOID);
@@ -67,7 +47,7 @@ HMCVFILE csmb;                /* Skeleton named-message file block pointer */
 FILE *tops;                   /* Top Ten Players                           */
 
 static INT cardsstt;          /* Card Sharks State */
-struct module elwcards={      /* module interface block               */
+struct module tticard={       /* module interface block               */
      "",                      /*    name used to refer to this module */
      cardslon,                /*    user logon supplemental routine   */
      cardsinp,                /*    input routine if selected         */
@@ -101,17 +81,17 @@ struct card {
  
 } *card, *cds;
  
-#define VERSION "1.1"
+#define VERSION "1.2"
 
 void EXPORT 
-init__elwcards(void)
+init__tticard(void)
 {
      INT ctr; INT fchar,findex,fscanf_return;
 
-     stzcpy(elwcards.descrp, gmdnam("ELWCARDS.MDF"), MNMSIZ);
-     cardsstt = register_module(&elwcards);
+     stzcpy(tticard.descrp, gmdnam("TTICARD.MDF"), MNMSIZ);
+     cardsstt = register_module(&tticard);
   
-     tops=fopen("elwcards.dat","r");
+     tops=fopen("tticard.dat","r");
      for (ctr=0;ctr < 10;ctr++) {     
      	findex=0;	
      	while(1) { fchar=fgetc(tops); if ((fchar != EOF) && (fchar != 13) && (fchar != 10)) top[ctr].name[findex++] = (CHAR)fchar; else break; }
@@ -122,7 +102,7 @@ init__elwcards(void)
      }
      fclose(tops);
 
-     csmb=opnmsg("elwcards.mcv");
+     csmb=opnmsg("tticard.mcv");
      setmbk(csmb);
      showlogon=ynopt(CARDSMSV);
  
@@ -133,7 +113,7 @@ init__elwcards(void)
 #endif
 
      if (card == NULL) {
-          catastro("ELWCARDS: NOT ENOUGH MEMORY"); // honestly this was v5.x stuff, it shouldn't happen -RH
+          catastro("TTICARD: NOT ENOUGH MEMORY"); // honestly this was v5.x stuff, it shouldn't happen -RH
           return; // unreachable
      }
      for (usrnum=0 ; usrnum < nterms ; usrnum++) {
@@ -171,7 +151,7 @@ init__elwcards(void)
      randomize(); // Borland C/C++ 5 proprietary randomizer
 #endif  // if __BUILDV10MODULE
  
-     shocst(spr("ELW Card Sharks v%s", VERSION), "(C) Copyright 2024 Elwynor Technologies - www.elwynor.com");
+     shocst(spr("Card Sharks v%s", VERSION), "(C) Copyright 2005-2026 Elwynor Technologies - www.elwynor.com");
 }
 
 GBOOL cardslon(VOID) {
@@ -570,7 +550,7 @@ VOID showlvl(VOID)
 VOID wtocard(VOID)
 {
   INT yg;
-  tops=fopen("elwcards.dat","w");
+  tops=fopen("tticard.dat","w");
   for ( yg=0;yg<10;yg++) {
     fprintf(tops,"%s\n",&top[yg].name);
     fprintf(tops,"%ld\n",top[yg].score);

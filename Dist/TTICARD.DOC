@@ -4,8 +4,9 @@
  / __/ _ `/ __/ _  / (_-</ _ \/ _ `/ __/  '_/(_-<
  \__/\_,_/_/  \_,_/ /___/_//_/\_,_/_/ /_/\_\/___/
                                         
-                  version 1.1
-   Copyright (c) 2005-2024 Elwynor Technologies
+                  version 1.2
+        By: Tessier Technologies (TTI)
+   Copyright (c) 2005-2026 Elwynor Technologies
           
 
  WHAT IS CARD SHARKS?
@@ -43,6 +44,7 @@
  P  ...............  Play Card Sharks
  T  ...............  Shows the Top Ten list
  X  ...............  Exits Card Sharks
+ R  ...............  Resets the Top Ten list (Sysop only)
  
  INSTALLATION AND CONFIGURATION
  
@@ -63,4 +65,7 @@
  Elwynor Technologies acquired the module in 2005, after converting it to 
  Major BBS 6/Worldgroup 1/Worldgroup 2 DOS in 2004. It was converted to 
  Worldgroup 3.2 in 2006, and Major BBS V10 in 2024. 
+ 
+ Version 1.2 (November 2026) saves all ten Top Ten entries, fixes a memory
+ error when a player takes first place, and adds the Sysop reset.
  
