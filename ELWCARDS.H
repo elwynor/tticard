@@ -50,3 +50,4 @@
 #define OPTION     50
 #define NONMEM     51
 #define EXTRA      52
+#define TOPRST     53

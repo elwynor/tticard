@@ -259,5 +259,11 @@ EXTRA
 An additional $250 has been added!
 } T Card Sharks Text
 
+TOPRST
+{
+The Top Ten list has been reset.
+
+} T Card Sharks Text
+
  
 

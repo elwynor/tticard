@@ -213,6 +213,17 @@ GBOOL cardsinp(VOID)
               prfmsg(ANSI+cds->ansi);
               prfmsg(MAIN);
               break;*/
+            case 'r':                 /* Sysop only: reset the Top Ten */
+              if (sameas(usaptr->userid,"Sysop")) {
+                for (count=0;count<10;count++) {
+                  top[count].score=0;
+                  strcpy(top[count].name,"-------");
+                }
+                wtocard();
+                prfmsg(TOPRST);
+              }
+              prfmsg(MAIN);
+              break;
             case 'i':
               prfmsg(INSTRUCT);
               prfmsg(OPTION);
@@ -344,7 +355,7 @@ GBOOL cardsinp(VOID)
               }
               if (win < 11) {
                 prfmsg(WINNING,ltoa(win));
-                for (count=9;count>=win; count--)  {
+                for (count=9;count>win; count--)  {
                   strcpy(top[count].name,top[count-1].name);
                   top[count].score= top[count-1].score;
                 }
@@ -560,7 +571,7 @@ VOID wtocard(VOID)
 {
   INT yg;
   tops=fopen("elwcards.dat","w");
-  for ( yg=0;yg<9;yg++) {
+  for ( yg=0;yg<10;yg++) {
     fprintf(tops,"%s\n",&top[yg].name);
     fprintf(tops,"%ld\n",top[yg].score);
   }
